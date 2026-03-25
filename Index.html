@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SmartSolution</title>
+
+<style>
+:root {
+  --primary: #4f46e5;
+  --bg: #ffffff;
+  --text: #111;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --text: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+/* NAVBAR */
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 30px;
+  background: var(--primary);
+  color: white;
+  position: sticky;
+  top: 0;
+}
+
+nav a {
+  color: white;
+  margin: 0 10px;
+  text-decoration: none;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.hero h1 {
+  font-size: 42px;
+}
+
+.btn {
+  padding: 10px 20px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* SECTIONS */
+.section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card {
+  width: 250px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #e5e7eb;
+  transition: 0.3s;
+}
+
+body.dark .card {
+  background: #1e293b;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+/* SEARCH */
+input {
+  padding: 10px;
+  width: 250px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+/* FOOTER */
+footer {
+  padding: 20px;
+  text-align: center;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: black;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  display: none;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* MOBILE NAV */
+@media(max-width:768px){
+
+  nav {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: var(--primary);
+    width: 200px;
+    display: none;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav a {
+    display: block;
+    padding: 15px;
+  }
+
+  nav.active {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>SmartSolution</h2>
+
+  <nav id="navLinks">
+    <a href="#">Home</a>
+    <a href="#features">Features</a>
+  </nav>
+
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+  <button onclick="toggleDark()">🌙</button>
+</header>
+
+<section class="hero">
+  <h1 id="title">Future-Ready Platform</h1>
+  <p id="desc">Solve real-world problems smartly</p>
+  <button class="btn" onclick="showToast()">Get Started</button>
+</section>
+
+<section class="section">
+  <input type="text" id="search" placeholder="Search features..." onkeyup="filterCards()">
+</section>
+
+<section id="features" class="section">
+  <h2>Features</h2>
+  <div class="cards" id="cardContainer">
+    <div class="card">AI Integration</div>
+    <div class="card">Real-time Tracking</div>
+    <div class="card">User Dashboard</div>
+    <div class="card">Smart Analytics</div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 SmartSolution</p>
+</footer>
+
+<div id="toast" class="toast">Action Successful 🚀</div>
+
+<script>
+// DARK MODE WITH SAVE
+function toggleDark() {
+  document.body.classList.toggle("dark");
+  let mode = document.body.classList.contains("dark") ? "dark" : "light";
+  localStorage.setItem("theme", mode);
+}
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("active");
+}
+// LOAD SAVED THEME
+window.onload = () => {
+  if(localStorage.getItem("theme") === "dark"){
+    document.body.classList.add("dark");
+  }
+}
+
+// SEARCH FILTER
+function filterCards() {
+  let input = document.getElementById("search").value.toLowerCase();
+  let cards = document.getElementsByClassName("card");
+
+  for (let i = 0; i < cards.length; i++) {
+    let text = cards[i].innerText.toLowerCase();
+    cards[i].style.display = text.includes(input) ? "block" : "none";
+  }
+}
+
+// TOAST MESSAGE
+function showToast() {
+  let toast = document.getElementById("toast");
+  toast.style.display = "block";
+  setTimeout(() => {
+    toast.style.display = "none";
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
